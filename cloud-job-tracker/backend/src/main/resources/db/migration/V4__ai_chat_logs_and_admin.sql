@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS ai_chat_logs (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_email VARCHAR(150) NOT NULL,
+    user_name VARCHAR(120) NOT NULL,
+    question TEXT NOT NULL,
+    ai_response TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
