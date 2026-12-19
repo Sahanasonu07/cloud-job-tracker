@@ -121,10 +121,21 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const rootEl = document.getElementById('root');
-    if (rootEl) rootEl.style.zoom = '1';
-    document.documentElement.style.zoom = '1';
-    document.body.style.zoom = '1';
+    const syncExactViewportHeight = () => {
+      const rootEl = document.getElementById('root');
+      if (rootEl) {
+        rootEl.style.zoom = '1';
+        rootEl.style.minHeight = `${window.innerHeight}px`;
+        if (rootEl.firstElementChild) {
+          rootEl.firstElementChild.style.minHeight = `${window.innerHeight}px`;
+        }
+      }
+      document.documentElement.style.zoom = '1';
+      document.body.style.zoom = '1';
+    };
+    syncExactViewportHeight();
+    window.addEventListener('resize', syncExactViewportHeight);
+    return () => window.removeEventListener('resize', syncExactViewportHeight);
   }, []);
 
   const [selectedCountryCode, setSelectedCountryCode] = useState('ALL');
